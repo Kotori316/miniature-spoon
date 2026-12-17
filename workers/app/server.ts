@@ -1,5 +1,5 @@
 import { type Env, Hono } from "hono";
-import { createMiddleware } from "hono/factory";
+import { defineMiddleware } from "hono/handler";
 import { secureHeaders } from "hono/secure-headers";
 import { createApp } from "honox/server";
 
@@ -8,7 +8,7 @@ const base = new Hono<Env>();
 base.use(
   "*",
   secureHeaders(),
-  createMiddleware(async (c, next) => {
+  defineMiddleware(async (c, next) => {
     await next();
 
     const level = c.res.status < 200 || 400 <= c.res.status ? "ERROR" : "INFO";
@@ -23,7 +23,7 @@ base.use(
     };
     console.log(JSON.stringify(accessLog));
   }),
-  createMiddleware(async (c, next) => {
+  defineMiddleware(async (c, next) => {
     await next();
     c.res.headers.set("X-Robots-Tag", "noindex, nofollow");
   }),
