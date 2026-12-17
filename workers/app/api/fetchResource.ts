@@ -15,9 +15,7 @@ type FetchResponseDirectory = {
   result: "directory";
 };
 type FetchResponse =
-  | FetchResponseOk
-  | FetchResponseError
-  | FetchResponseDirectory;
+  FetchResponseOk | FetchResponseError | FetchResponseDirectory;
 
 /**
  * Get a resource response from my storage
